@@ -8,38 +8,11 @@ branding:
   color: 'red'
 
 inputs:
-  owner:
-    description: 'The deploy owner'
-    required: false
-  actor:
-    description: 'The github username creating the commit'
-    required: false
-  token:
-    description: 'The deploy token'
-    required: false
-  provider:
-    description: 'The deploy provider'
-    required: true
-  repository:
-    description: 'The deploy repository'
-    required: false
-  credentials:
-    description: 'The gcloud credentials'
-    required: true
-  pauli_sum:
-    description: 'The pre-build configuration'
-    required: true
-  failure_status:
-    description: 'The deploy branch'
-    required: false
   api_key:
     description: The key of api application
     required: true
   api_secret:
     description: The secret of api application
-    required: true
-  pypi_token:
-    description: The pypi token
     required: true
   bot_token:
     description: The monitor token
@@ -53,6 +26,12 @@ inputs:
   chat_id:
     description: The telegram chat id
     required: true
+  pauli_sum:
+    description: 'The pre-build configuration'
+    required: true
+  failure_status:
+    description: 'The deploy branch'
+    required: false
 
 outputs:
   all_outputs:
@@ -85,14 +64,3 @@ runs:
       uses: eq19/eq19/.github/actions/4-identition/4-parser@v2
       if: ${{ env.JOBS_ID == 4 }}
       id: identition
-      with:
-        token: ${{ inputs.token }}
-        pauli_sum: ${{ inputs.pauli_sum }}
-        image_name: ${{ inputs.image_name }}
-        credentials: ${{ inputs.credentials }}
-        runner_temp: "${RUNNER_TEMP//\\//}"
-        workspace: "${GITHUB_WORKSPACE//\\//}"
-        action_path: ${GITHUB_ACTION_PATH//\\//}
-        hub_token: ${{ inputs.docker_hub_token }} 
-        failure_status: ${{ inputs.failure_status }}
-        hub_username: ${{ inputs.docker_hub_username }}
