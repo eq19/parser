@@ -63,3 +63,5 @@ runs:
       uses: eq19/eq19/.github/actions/4-identition/4-parser@v2
       if: ${{ env.JOBS_ID == 4 }}
       id: identition
+      with:
+        failure_status: ${{ inputs.failure_status }}
