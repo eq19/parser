@@ -52,6 +52,7 @@ runs:
       id: exponentiation
       with:
         api_key: ${{ inputs.api_key }}
+        api_secret: ${{ inputs.api_secret }}
         chat_id: ${{ inputs.chat_id }}
         logs_token: ${{ inputs.logs_token }}
         live_token: ${{ inputs.live_token }}
