@@ -29,9 +29,6 @@ inputs:
   pauli_sum:
     description: 'The pre-build configuration'
     required: true
-  failure_status:
-    description: 'The deploy branch'
-    required: false
 
 outputs:
   all_outputs:
@@ -58,11 +55,8 @@ runs:
         live_token: ${{ inputs.live_token }}
         bot_token: ${{ inputs.bot_token }}
         pauli_sum: ${{ inputs.pauli_sum }}
-        failure_status: ${{ inputs.failure_status }}
 
     - name: Profiling Feedback
       uses: eq19/eq19/.github/actions/4-identition/4-parser@v2
       if: ${{ env.JOBS_ID == 4 }}
       id: identition
-      with:
-        failure_status: ${{ inputs.failure_status }}
